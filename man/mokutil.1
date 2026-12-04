@@ -186,6 +186,7 @@ Clear the password for \fBMokManager\fR (\fBMokPW\fR).
 \fB-g\fR[\fIpassword\fR], \fB--generate-hash\fR[\fB=\fR\fIpassword\fR]
 Generate and display a SHA-512 crypt password hash. If \fIpassword\fR is provided directly on the command line,
 it generates the hash for it. If \fIpassword\fR is omitted, the utility prompts interactively for the password.
+This option does not access EFI variables, so it also works on systems without UEFI or Secure Boot support.
 .TP
 \fB-f, --hash-file\fR \fIhashfile\fR
 Specify a file containing a pre-computed password hash. \fBmokutil\fR will use this hash instead of prompting.
