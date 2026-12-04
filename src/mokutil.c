@@ -2201,6 +2201,14 @@ main (int argc, char *argv[])
 		goto out;
 	}
 
+	/* generating a password hash only needs crypt(), so it works without
+	   EFI variables or Secure Boot support, e.g. in a container or on a
+	   BIOS system */
+	if (command == GENERATE_PW_HASH) {
+		ret = generate_pw_hash (input_pw);
+		goto out;
+	}
+
 	/* check if EFI variable is supported on the system */
 	if (!efi_variables_supported ()) {
 		fprintf (stderr, "EFI variables are not supported on this system\n");
@@ -2298,9 +2306,6 @@ main (int argc, char *argv[])
 			break;
 		case RESET:
 			ret = reset_moks (ENROLL_MOK, pw_hash_file, use_root_pw);
-			break;
-		case GENERATE_PW_HASH:
-			ret = generate_pw_hash (input_pw);
 			break;
 		case IGNORE_DB:
 			ret = disable_db ();
